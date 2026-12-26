@@ -69,3 +69,20 @@ Jenkinsfile The CI/CD pipeline definition (Pipeline as Code)
 ## Author
 
 Ahad Khan — DecodeLabs Industrial Training Kit, Batch 2026
+
+
+## Pipeline Architecture
+
+```mermaid
+flowchart LR
+    GH(["GitHub Push<br/>Webhook"]) --> Jenkins["Jenkins CI<br/>Build & Unit Tests"]
+    Jenkins --> Hub[("Docker Hub<br/>Image Registry")]
+    TF["Terraform IaC"] --> EC2["AWS EC2 Host<br/>+ Nginx Reverse Proxy"]
+    Hub --> K8s["Kubernetes Deployment<br/>Load Balancing & Self-Healing"]
+    EC2 --> K8s
+    Cron["Cron Bash Watchdog"] -->|"Health Check, Auto-Recovery & Backup"| EC2
+```
+
+## License
+
+Released under the [MIT License](./LICENSE).
